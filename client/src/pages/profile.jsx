@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { API_BASE_URL } from '../config.js';
 import Toast from '../components/Toast'; 
 import EditProfileModel from '../components/editprofile.jsx';
 import { ArrowRightIcon, PencilSquareIcon, ArrowLeftOnRectangleIcon } from '@heroicons/react/24/solid';
@@ -21,7 +22,7 @@ const Profile = () => {
             }
             try {
                 const config = { headers: { Authorization: `Bearer ${token}` } };
-                const { data } = await axios.get('http://localhost:5050/api/users/profile', config);
+                const { data } = await axios.get(`${API_BASE_URL}/api/users/profile`, config);
                 setUser(data);
             } catch (err) {
                 console.error('Failed to fetch user profile:', err);
@@ -59,7 +60,7 @@ const Profile = () => {
         }
         try {
             const config = { headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` } };
-            const { data } = await axios.put('http://localhost:5050/api/users/profile', updatedData, config);
+            const { data } = await axios.put(`${API_BASE_URL}/api/users/profile`, updatedData, config);
             setUser(data);
             if (localStorage.getItem('username') !== data.username) {
                 localStorage.setItem('username', data.username);

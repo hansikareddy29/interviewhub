@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import ExperienceCard from './experiencecard.jsx';
 import axios from 'axios';
+import { API_BASE_URL } from '../config.js';
 import { useNavigate } from 'react-router-dom'; 
 
 function MyExperiences() {
@@ -15,7 +16,7 @@ function MyExperiences() {
     useEffect(() => {
         const fetchExperiences = async () => {
             try {
-                const response = await axios.get('http://localhost:5050/api/experiences');
+                const response = await axios.get(`${API_BASE_URL}/api/experiences`);
                 setExperiences(response.data);
                 console.log('Fetched Experiences:', response.data);
                 setIsLoading(false);

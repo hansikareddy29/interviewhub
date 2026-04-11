@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { API_BASE_URL } from '../config.js';
 import { saveAs } from 'file-saver';
 import Toast from '../components/Toast'; 
 import { DocumentArrowUpIcon, DocumentMagnifyingGlassIcon } from '@heroicons/react/24/solid';
@@ -51,7 +52,7 @@ const ResumeUploader = () => {
         formData.append('jobDescription', jobDescription);
 
         try {
-            const response = await axios.post('http://localhost:5050/api/resume/analyze', formData, {
+            const response = await axios.post(`${API_BASE_URL}/api/resume/analyze`, formData, {
                 headers: { 'Content-Type': 'multipart/form-data' },
                 responseType: 'blob',
             });

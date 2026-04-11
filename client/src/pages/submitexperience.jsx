@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { API_BASE_URL } from '../config.js';
 import Toast from '../components/Toast'; 
 import { PaperAirplaneIcon } from '@heroicons/react/24/solid';
 
@@ -41,7 +42,7 @@ const SubmitExperience = () => {
 
         try {
             const payload = { ...formData, username };
-            await axios.post('http://localhost:5050/api/experiences/new', payload);
+            await axios.post(`${API_BASE_URL}/api/experiences/new`, payload);
 
             handleNotification('Experience submitted successfully! Redirecting...', 'success');
             setTimeout(() => navigate("/explore"), 2000); 

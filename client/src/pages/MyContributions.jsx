@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
+import { API_BASE_URL } from '../config.js';
 import ExperienceCard from './experiencecard.jsx';
 
 function MyContributions() {
@@ -24,7 +25,7 @@ function MyContributions() {
 
             try {
                
-                const response = await axios.get('http://localhost:5050/api/experiences/my', {
+                const response = await axios.get(`${API_BASE_URL}/api/experiences/my`, {
                     params: {
                         username: username 
                     }
